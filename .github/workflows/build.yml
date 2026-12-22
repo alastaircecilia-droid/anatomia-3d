@@ -1,0 +1,39 @@
+name: Build APK and Web
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: write, pages: write, id-token: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install
+      - name: Prepare web files
+        run: |
+          J=node_modules/three/examples/jsm
+          mkdir -p www/vendor/addons/controls www/vendor/addons/exporters www/vendor/addons/loaders
+          cp index.html app.js sw.js manifest.json icon-192.png icon-512.png www/
+          cp node_modules/three/build/three.module.js node_modules/jspdf/dist/jspdf.umd.min.js www/vendor/
+          cp $J/controls/OrbitControls.js www/vendor/addons/controls/
+          cp $J/exporters/{STLExporter,OBJExporter,GLTFExporter}.js www/vendor/addons/exporters/
+          cp $J/loaders/STLLoader.js www/vendor/addons/loaders/
+      - name: Build APK
+        run: |
+          npx cap add android
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../ANATOMIA3D.apk
+      - name: Publish APK in Releases
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create build-${{ github.run_number }}-${{ github.run_attempt }} ANATOMIA3D.apk --title "ANATOMIA 3D ${{ github.run_number }}"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: www }
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4
