@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ANATOMIA 3D</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#6d0f22">
+<style>
+body{margin:0;background:#0a0708;color:#e8e4e4;font:15px/1.7 Tahoma,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,nav{display:flex;gap:6px;padding:8px 12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #6d0f22}
+h1{font:600 20px Georgia,serif;letter-spacing:2px;margin:0;margin-inline-end:auto}
+button,input,select,textarea{font:inherit;color:inherit;background:#1a1416;border:1px solid #4a2029;border-radius:3px;padding:6px 10px;max-width:100%;box-sizing:border-box}
+button.on{background:#7a1027;border-color:#ff3b52}
+main{padding:12px;max-width:900px;margin:auto}
+#view{height:52vh;background:radial-gradient(#211418,#070506);border:1px solid #4a2029;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.m{border-bottom:1px solid #321b21;padding:10px 0}.m input[type=number]{width:105px}.m input[type=range]{width:100%;accent-color:#ff3b52}
+small{color:#a89c9f}a{color:#ff6475}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body><header><h1>ANATOMIA 3D</h1><button id="lang">English</button></header><nav id="nav"></nav>
+<main><section id="stage"><div id="view"></div><div class="row" id="tools"></div><div id="pick"></div></section><section id="panel"></section></main>
+<script src="vendor/jspdf.umd.min.js"></script><script type="module" src="app.js"></script></body></html>
