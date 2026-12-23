@@ -14,12 +14,13 @@ jobs:
       - name: Prepare web files
         run: |
           J=node_modules/three/examples/jsm
-          mkdir -p www/vendor/addons/controls www/vendor/addons/exporters www/vendor/addons/loaders
+          mkdir -p www/vendor/addons/controls www/vendor/addons/exporters www/vendor/addons/loaders www/vendor/addons/utils
           cp index.html app.js sw.js manifest.json icon-192.png icon-512.png www/
           cp node_modules/three/build/three.module.js node_modules/jspdf/dist/jspdf.umd.min.js www/vendor/
           cp $J/controls/OrbitControls.js www/vendor/addons/controls/
           cp $J/exporters/{STLExporter,OBJExporter,GLTFExporter}.js www/vendor/addons/exporters/
           cp $J/loaders/STLLoader.js www/vendor/addons/loaders/
+          cp $J/utils/TextureUtils.js www/vendor/addons/utils/
       - name: Build APK
         run: |
           npx cap add android
